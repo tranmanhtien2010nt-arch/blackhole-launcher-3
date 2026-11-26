@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Hole Home</title>
+<style>
+:root{--bg:#000;--card:rgba(13,13,13,.85);--line:#2a2a2a;--tx:#fff;--tx2:#9a9a9a;--tx3:#6e6e6e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050505;font-family:'Poppins',system-ui,sans-serif;color:var(--tx);overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+#phone{position:relative;width:min(100vw,410px);height:min(100vh,860px);height:min(100dvh,860px);background:var(--bg);overflow:hidden;border-radius:0}
+@media(min-width:500px){#phone{border-radius:38px;border:1px solid #1c1c1c;box-shadow:0 0 80px rgba(255,150,60,.08)}}
+.hole{position:absolute;left:50%;top:50%;width:230px;height:230px;transform:translate(-50%,-52%)}
+.hole .glow{position:absolute;inset:-50px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,80,.22) 30%,rgba(255,120,30,.06) 55%,transparent 70%);animation:pulse 6s ease-in-out infinite}
+.hole .ring{position:absolute;inset:18px;border-radius:50%;background:#000;box-shadow:0 0 0 3px #ffd9a8,0 0 18px 6px rgba(255,170,80,.7),0 0 60px 18px rgba(255,120,30,.35),inset 0 0 25px 6px #000}
+.hole .disk{position:absolute;left:-30px;right:-30px;top:50%;height:26px;margin-top:-13px;border-radius:50%;background:radial-gradient(ellipse,transparent 44%,rgba(255,200,130,.95) 62%,rgba(255,110,30,.5) 78%,transparent 100%);filter:blur(1.5px);animation:spin 9s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.7;transform:scale(1.05)}}
+@keyframes spin{50%{transform:scaleY(1.25)}}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:34px 20px 46px}
+.status{display:flex;justify-content:space-between;font-size:11px;color:var(--tx2);margin-bottom:22px}
+.top{display:flex;justify-content:space-between;align-items:flex-end}
+.time{font-size:62px;font-weight:300;line-height:1;letter-spacing:-1px}
+.date{font-size:12px;letter-spacing:2px;color:var(--tx2);margin-top:8px;text-transform:uppercase}
+.wx{text-align:right;cursor:pointer}
+.wx b{display:block;font-size:28px;font-weight:300}
+.wx span{font-size:12px;color:var(--tx2)}
+.wx small{display:block;font-size:11px;color:var(--tx3)}
+.spacer{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:18px;backdrop-filter:blur(6px)}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.lbl{font-size:11px;letter-spacing:3px;color:#7a7a7a}
+.pct{font-size:40px;font-weight:300}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:10px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:3px;transition:width .8s,background .3s}
+.row2{font-size:11px;color:var(--tx2)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 0;justify-items:center;margin-bottom:16px}
+.app{background:none;border:0;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:10px;cursor:pointer}
+.app svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.app:active svg{opacity:.5}
+.dock{display:flex;justify-content:space-around;padding:12px 4px;border-top:1px solid #151515}
+.dock .app svg{width:32px;height:32px}
+.hint{text-align:center;font-size:10px;color:var(--tx3);letter-spacing:2px;margin-top:6px;cursor:pointer}
+#drawer{position:absolute;inset:0;background:#000;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:34px 20px 46px;z-index:5}
+#drawer.open{transform:none}
+#drawer h2{font-size:22px;font-weight:300;letter-spacing:1px;margin-bottom:12px}
+#q{width:100%;background:#0d0d0d;border:1px solid var(--line);border-radius:22px;color:#fff;padding:11px 16px;font:inherit;font-size:13px;outline:none;margin-bottom:18px}
+#list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#list .grid{gap:22px 0}
+.hd{display:flex;align-items:center;gap:8px}.hd h2{margin:0 0 0 0;font-size:20px}#back{background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer;padding:0 6px 6px 0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding-bottom:30px}.fgrid.flat{grid-template-columns:repeat(4,1fr);gap:20px 0;justify-items:center}
+.fc{background:none;border:0;color:#fff;font:inherit;text-align:center;cursor:pointer}.fc .box{background:#0d0d0d;border:1px solid var(--line);border-radius:22px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;aspect-ratio:1;align-content:center;justify-items:center}.fc span{display:block;font-size:11px;color:var(--tx2);margin-top:6px;letter-spacing:1px}
+.t{width:100%;max-width:46px;aspect-ratio:1;border:1px solid #2a2a2a;border-radius:30%;display:flex;align-items:center;justify-content:center;background:#050505}.t svg{width:58%;height:58%;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.t b{font-weight:300;font-size:16px}
+.app .t{width:50px}.dock .app .t{width:52px}
+#fo{position:absolute;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}#fo.on{display:flex}.fbox{background:#0d0d0d;border:1px solid var(--line);border-radius:26px;padding:18px;width:100%;max-height:70vh;max-height:70dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none}.fbox h3{font-weight:300;letter-spacing:2px;font-size:13px;color:var(--tx2);margin-bottom:16px;text-align:center}.fbox .grid{gap:18px 0;margin:0}.fbox .app span{max-width:70px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav{position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;justify-content:space-around;align-items:center;color:#8a8a8a;font-size:15px;z-index:9;cursor:pointer}
+.gs{display:flex;align-items:center;gap:10px;background:#0d0d0d;border:1px solid var(--line);border-radius:26px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--tx2)}.gs b{color:#fff;font-weight:500}.gs span{flex:1}.gs em{font-style:normal}
+.dots{display:flex;justify-content:center;gap:6px;margin-bottom:8px}.dots i{width:5px;height:5px;border-radius:50%;background:#333}.dots i.on{background:#fff}
+.hint{margin:0 0 2px;font-size:14px;letter-spacing:0}
+body.ap{display:block}
+body.ap #phone{width:100%;height:100%;border-radius:0;border:0;box-shadow:none}
+body.ap .nav{display:none}
+body.ap .screen,body.ap #drawer{padding-bottom:14px}
+.t.im{border:0;background:none;max-width:56px}.t img{width:100%;height:100%;display:block;object-fit:contain}
+</style>
+</head>
+<body>
+<div id="phone"><div class="nav"><span>&#9776;</span><span id="nh">&#9675;</span><span id="nk">&#9665;</span></div>
+  <div class="hole"><div class="glow"></div><div class="disk"></div><div class="ring"></div></div>
+  <div class="screen" id="home">
+    <div class="status"><span id="net">5G</span><span id="sb">--%</span></div>
+    <div class="top">
+      <div><div class="time" id="time">00:00</div><div class="date" id="date"></div></div>
+      <div class="wx" id="wx"><b id="t">28°</b><span id="c">Nắng nhẹ</span><small>Nha Trang</small></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="card">
+      <div class="row"><span class="lbl">BATTERY</span><span class="pct" id="pct">--%</span></div>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="row row2"><span id="st">ĐANG DÙNG PIN</span><span id="mem"></span></div>
+    </div>
+    <div class="gs"><b>G</b><span>Tìm kiếm</span><em>&#9906;</em></div>
+    <div class="grid" id="homeApps"></div>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="dock" id="dock"></div>
+    <div class="hint" id="up">&#8963;</div>
+  </div>
+  <div id="drawer">
+    <div class="hd"><button id="back">‹</button><h2>All apps</h2></div>
+    <input id="q" placeholder="Tìm ứng dụng" autocomplete="off">
+    <div id="list"><div class="fgrid" id="all"></div></div>
+    <div id="fo"><div class="fbox"><h3 id="ft"></h3><div class="grid" id="fa"></div></div></div>
+  </div>
+</div>
+<script>
+var G={
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+chat:'<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 10h8"/>',
+cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+music:'<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+photo:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 19 5-5 4 3 3-3 4 4"/>',
+set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+note:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>',
+file:'<path d="M3 6h7l2 2h9v11H3z"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
+store:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/>',
+video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 11 5-3v8l-5-3"/>',
+weather:'<circle cx="9" cy="9" r="3"/><path d="M9 3v1.5M3 9h1.5M4.8 4.8l1 1"/><path d="M8 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.5A2.8 2.8 0 0 0 8 20z"/>',
+game:'<rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4M16 12h.01M18 14h.01"/>',
+play:'<rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+book:'<path d="M4 5h7a2 2 0 0 1 1 1v14a2 2 0 0 0-1-1H4zM20 5h-7a2 2 0 0 0-1 1v14a2 2 0 0 1 1-1h7z"/>',
+cap:'<path d="m2 9 10-5 10 5-10 5zM6 11.5V16c3 2.5 9 2.5 12 0v-4.5"/>',
+ai:'<path d="M12 3c.5 5 2 6.5 7 7-5 .5-6.5 2-7 7-.5-5-2-6.5-7-7 5-.5 6.5-2 7-7z"/>',
+shield:'<path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+chess:'<path d="M8 21h8M9 21c0-4 0-5-2-8l3-1-1-3h6l-1 3 3 1c-2 3-2 4-2 8"/><circle cx="12" cy="5" r="2"/>',
+puzzle:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+brain:'<circle cx="9" cy="10" r="4"/><circle cx="15" cy="10" r="4"/><path d="M9 14c0 4 6 4 6 0M12 6v12"/>',
+tool:'<path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/>',
+cloud:'<path d="M7 19h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 19z"/>',
+cards:'<rect x="3" y="7" width="12" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/>',
+az:'<path d="M4 18 8 6l4 12M5.5 14h5M15 8h5l-5 8h5"/>'};
+var C={S:'Mạng xã hội',L:'Học tập',G:'Trò chơi',E:'Giải trí',B:'Duyệt web',A:'AI',U:'Tiện ích',R:'Realme',X:'Khác'};
+var D=`Facebook|user|S;Messenger|chat|S;Zalo|chat|S;Instagram|cam|S;Discord|chat|S;TikTok|music|S;TikTok Lite|music|S;抖音|music|S;
+Duolingo|az|L;Khan Academy|cap|L;Vaia|cap|L;Flashcards GG|cards|L;Flashcards|cards|L;Noji|note|L;Mathway|calc|L;Photomath|calc|L;IELTS Vocab|book|L;IELTSMate|book|L;Brainscape|brain|L;RemNote|note|L;WordHolic|az|L;4You|play|L;Peak|brain|L;Lexilize|cards|L;ShadowingEnglish|mic|L;IPA Chart|az|L;EPhonetics|mic|L;ELSA Speak|mic|L;EnglishScore|book|L;Use of English|book|L;Prep|cap|L;Vuihoc|cap|L;Learna AI|ai|L;Lingokids|book|L;Lingoland|book|L;WordBit|az|L;Word Search|puzzle|L;Reverso|az|L;Edu.One|cap|L;Trang tính|calc|L;Meet|video|L;Viettel Tammi|cap|L;Thanh niên Việt Nam|web|L;Symbolab|calc|L;Uknow.AI|ai|L;comi|book|L;English Sounds|mic|L;Phát âm tiếng Anh|mic|L;English Conversation|chat|L;MochiVocab|cards|L;WordUp|az|L;English B1|book|L;VocaMax|az|L;
+Forest Island|game|G;Dokkan|game|G;Hay Day|game|G;Pizza|game|G;Tricky Castle|game|G;Stickman Warriors|game|G;Stick Fight|game|G;Roblox|game|G;OwO|game|G;State.io|game|G;Cờ vua|chess|G;Chess Club|chess|G;Lichess|chess|G;Quick Checkers|chess|G;Sudoku|puzzle|G;Nonogram|puzzle|G;Find It Out|puzzle|G;Đào tạo phản ứng|game|G;Tokkan|game|G;Plants vs Zombies|game|G;Geometry Dash Meltdown|game|G;Dead Pixel|game|G;Aptoide Games|store|G;GBox|game|G;LDPlayer|game|G;Game Center|game|G;Games|game|G;
+YouTube|play|E;YouTube ReVanced|play|E;SimplyPiano|music|E;SoundHound|music|E;Spotify|music|E;Shazam|music|E;Poweramp|music|E;Music|music|E;Wavelet|music|E;Sleep Sounds|music|E;iQIYI|video|E;BiliBili|video|E;Viral Stream|video|E;Podcasts|mic|E;Storytel|book|E;Manga UP!|book|E;Cake|video|E;Codex|book|E;
+Chrome|web|B;Firefox|web|B;Tor Browser|web|B;UC Browser|web|B;Opera|web|B;Brave|web|B;Kiwi Browser|web|B;Google|web|B;Secure VPN|shield|B;VPN Proxy Master|shield|B;QuarkVPN|shield|B;
+Claude|ai|A;Gemini|ai|A;ChatGPT|ai|A;Astra AI|ai|A;AI Hay|ai|A;Gauth|calc|A;Trợ lý|ai|A;Home AI|ai|A;VoCat|ai|A;
+Điện thoại|phone|U;Tin nhắn|chat|U;Camera|cam|U;Cài đặt|set|U;Ảnh|photo|U;Photos|photo|U;Mail|mail|U;Gmail|mail|U;Maps|compass|U;Drive|cloud|U;OneDrive|cloud|U;Lịch|cal|U;Đồng hồ|clock|U;Máy tính|calc|U;La bàn|compass|U;Tệp của tôi|file|U;Files|file|U;Ghi chú|note|U;Ghi âm|mic|U;Thời tiết|weather|U;Danh bạ|user|U;Sao chép dữ liệu|cloud|U;IR Remote|tool|U;Zen Space|clock|U;Trình quản lý|shield|U;Word Office|note|U;Word|note|U;Tài liệu|note|U;Trình Đọc Tài liệu|file|U;991EX|calc|U;Lawnchair|set|U;DNA Launcher|set|U;LauncherOS|set|U;DPM|tool|U;APKPure|store|U;App Market|store|U;Softonic Helper|store|U;XpeedUp|tool|U;Quick Check|shield|U;Laban Key|tool|U;Bugjaeger|tool|U;Dead Pixel Fix|tool|U;AnTuTu Bench|tool|U;AnTuTu 3D Bench|tool|U;ReVanced Manager|tool|U;Device Info|tool|U;Shopee|bag|U;
+Nhà thông minh|set|R;realme Link|cloud|R;realme商城|bag|R;realme社区|chat|R`;
+var A={},L=[];D.replace(/\n/g,'').split(';').forEach(function(r){var p=r.split('|');if(p.length<3)return;A[p[0]]={id:p[0],n:p[0],g:p[1],c:p[2]};L.push(A[p[0]])});
+var CAT={};L.forEach(function(a){CAT[a.n.toLowerCase()]=a.c});
+if(window.Android){try{document.body.classList.add('ap');var RAW=JSON.parse(Android.apps());A={};L=[];
+RAW.sort(function(x,y){return x.n.localeCompare(y.n,'vi')}).forEach(function(r){var a={id:r.p,n:r.n,c:CAT[r.n.toLowerCase()]||'X',img:r.i};A[r.p]=a;L.push(a)})}catch(e){}}
+var BN={};L.forEach(function(a){BN[a.n.toLowerCase()]=a.id});
+function R(ns){return ns.map(function(n){return BN[n.toLowerCase()]}).filter(Boolean)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(i){return document.getElementById(i)}
+function tile(a){if(a.img)return '<div class="t im"><img alt="" src="data:image/png;base64,'+a.img+'"></div>';return '<div class="t">'+(a.g?'<svg viewBox="0 0 24 24">'+G[a.g]+'</svg>':'<b>'+a.n.charAt(0)+'</b>')+'</div>'}
+function app(n,lb){var a=A[n];return '<button class="app" data-n="'+n+'">'+tile(a)+(lb?'<span>'+esc(a.n)+'</span>':'')+'</button>'}
+$('homeApps').innerHTML=R(['YouTube','Facebook','Camera','Ảnh','Photos','Google','Gmail','Mail','Lịch','Gemini']).slice(0,8).map(function(k){return app(k,1)}).join('');
+$('dock').innerHTML=R(['Zalo','Messenger','Chrome','Cài đặt','Điện thoại']).slice(0,4).map(function(k){return app(k,0)}).join('');
+var F=[['Gợi ý',R(['YouTube','Facebook','Chrome','Zalo'])],['Mới thêm gần đây',R(['Claude','Gemini','Roblox','Discord'])]];
+Object.keys(C).forEach(function(c){F.push([C[c],L.filter(function(a){return a.c===c}).map(function(a){return a.id})])});
+F=F.filter(function(f){return f[1].length});
+function lib(q){var el=$('all');q=(q||'').trim().toLowerCase();
+if(q){el.className='fgrid flat';el.innerHTML=L.filter(function(a){return a.n.toLowerCase().indexOf(q)>-1}).map(function(a){return app(a.id,1)}).join('');return}
+el.className='fgrid';el.innerHTML=F.map(function(f,i){return '<button class="fc" data-f="'+i+'"><div class="box">'+f[1].slice(0,4).map(function(n){return tile(A[n])}).join('')+'</div><span>'+f[0]+' · '+f[1].length+'</span></button>'}).join('')}
+lib('');
+$('q').oninput=function(){lib(this.value)};
+$('all').onclick=function(e){var b=e.target.closest('.fc');if(!b)return;var f=F[b.dataset.f];$('ft').textContent=f[0].toUpperCase();$('fa').innerHTML=f[1].map(function(n){return app(n,1)}).join('');$('fo').classList.add('on')};
+$('fo').onclick=function(e){if(e.target===this)this.classList.remove('on')};
+function open(o){$('drawer').classList.toggle('open',o);$('fo').classList.remove('on');if(!o){$('q').value='';lib('')}}
+$('up').onclick=function(){open(true)};$('back').onclick=function(){open(false)};
+var y0=null,x0=null;
+$('home').addEventListener('touchstart',function(e){y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
+$('home').addEventListener('touchend',function(e){var t=e.changedTouches[0];if(y0!==null&&(y0-t.clientY>60))open(true);y0=null});
+$('home').addEventListener('wheel',function(e){if(e.deltaY>20)open(true)});
+$('list').addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});
+$('list').addEventListener('touchend',function(e){if(y0!==null&&e.changedTouches[0].clientY-y0>110&&$('list').scrollTop<5)open(false);y0=null});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('fo').classList.contains('on'))$('fo').classList.remove('on');else open(false)}});
+function tick(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};$('time').textContent=p(d.getHours())+':'+p(d.getMinutes());var W=['CN','T2','T3','T4','T5','T6','T7'];$('date').textContent=W[d.getDay()]+', '+p(d.getDate())+' THG '+(d.getMonth()+1)}
+tick();setInterval(tick,10000);
+var WX=[['25°','Nhiều mây'],['28°','Nắng nhẹ'],['24°','Có mưa'],['30°','Nắng nóng']],wi=0;
+$('wx').onclick=function(){wi=(wi+1)%WX.length;$('t').textContent=WX[wi][0];$('c').textContent=WX[wi][1]};
+function setBat(l,ch){var v=Math.round(l*100);$('pct').textContent=v+'%';$('sb').textContent=v+'%';$('fill').style.width=v+'%';$('fill').style.background=v<20?'#ff4d4d':'#fff';$('st').textContent=ch?'ĐANG SẠC':'ĐANG DÙNG PIN'}
+setBat(.95,false);
+try{if(navigator.getBattery){navigator.getBattery().then(function(b){var u=function(){setBat(b.level,b.charging)};u();b.onlevelchange=u;b.onchargingchange=u}).catch(function(){})}}catch(e){}
+$('mem').textContent='RAM '+(navigator.deviceMemory||'—')+' GB';
+document.addEventListener('click',function(e){var b=e.target.closest('.app');if(b&&window.Android)Android.launch(b.dataset.n)});
+if(window.Android){var pb=function(){try{var b=Android.battery().split(',');setBat(b[0]/100,b[1]==='1')}catch(e){}};pb();setInterval(pb,30000)}
+$('nh').onclick=$('nk').onclick=function(){open(false)};
+</script>
+</body></html>
